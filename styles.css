@@ -323,7 +323,7 @@ p { margin: 0 0 1em; }
 /* Footer */
 .site-footer { background: var(--paper); padding-block: 56px 40px; border-top: 1px solid var(--line); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; }
-.site-footer img { width: 96px; margin-bottom: 16px; }
+.site-footer img { width: 160px; height: auto; margin-bottom: 16px; }
 .site-footer p { font-size: 15px; color: var(--muted); max-width: 52ch; }
 .site-footer .slogan { font-size: 20px; color: var(--orange); max-width: none; margin-bottom: 12px; }
 .site-footer h3 { font-size: 15px; margin-bottom: 12px; }
@@ -348,3 +348,28 @@ p { margin: 0 0 1em; }
 .doc p, .doc li { color: #33375F; }
 .doc ul { padding-left: 22px; }
 .doc li { margin-bottom: 8px; }
+
+/* Service pages (added 2 Dec 2026) */
+.page-hero { background: var(--night); color: var(--white); position: relative; overflow: hidden; padding-block: clamp(44px, 6vw, 88px); }
+.page-hero::before {
+  content: ""; position: absolute; right: -8%; top: 0; width: 50%; height: 100%; pointer-events: none;
+  background-image: radial-gradient(circle, var(--sky) 0 2px, transparent 2.5px); background-size: 13px 13px; opacity: .2;
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent);
+          mask-image: radial-gradient(closest-side, #000 25%, transparent);
+}
+.page-hero .wrap { position: relative; z-index: 1; }
+.page-hero h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; font-variation-settings: "wdth" var(--wide); color: var(--white); margin-bottom: 20px; max-width: 20ch; }
+.page-hero .lede { color: var(--night-text); margin-bottom: 28px; max-width: 58ch; }
+.crumbs { font-size: 14px; color: var(--night-text); margin: 0 0 14px; }
+.crumbs a { color: var(--night-text); }
+.prose { max-width: 760px; }
+.prose p, .prose li { color: #33375F; font-size: 18px; line-height: 1.6; }
+.prose ul { padding-left: 22px; }
+.prose h2 { margin-bottom: 18px; }
+.more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
+.more-link-light { color: var(--night-text); margin-left: 16px; }
+.more-link-light:hover { color: var(--white); }
+.cta-band { background: var(--night); color: var(--white); border-radius: 24px; padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.cta-band h2 { color: var(--white); font-size: clamp(26px, 3vw, 38px); }
+.cta-band p { color: var(--night-text); margin: 8px 0 0; max-width: 52ch; }
+.nav a[aria-current="page"] { color: var(--blue); }
