@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202">
+  <link rel="stylesheet" href="styles.css?v=20261228">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,10 +200,18 @@
         },
         {
           "@type": "Question",
-          "name": "Do the agents speak Bangla?",
+          "name": "Do the agents speak Bangla and other languages?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The chat agent replies in Bangla, English or Hindi, matching the customer. The voice agent makes and answers calls in Bangla."
+            "text": "Yes. The chat agent replies in the language the customer writes in, and the voice agent makes and answers calls in 70+ languages, including Bangla, English, Hindi, Urdu, Arabic and Spanish. We test each language with you before it goes live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI agent take orders on a phone call?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The voice agent answers incoming calls, calls the customers who asked to be contacted, and creates the order during the call in the same system the chat agent uses. It also confirms cash-on-delivery orders before dispatch."
           }
         },
         {
@@ -300,7 +308,7 @@
         <div>
           <p class="slogan">Simple Systems. Stronger Sales.</p>
           <h1>Your shop replies in seconds. <span>Even at 2&nbsp;a.m.</span></h1>
-          <p class="lede">S4S IT builds AI agents that answer customers, take orders and confirm deliveries in Bangla, backed by a Dhaka team that shoots your content, runs your ads and ships your parcels.</p>
+          <p class="lede">S4S IT builds AI agents that answer chats and phone calls, take orders and confirm deliveries in your customer's own language, backed by a Dhaka team that shoots your content, runs your ads and ships your parcels.</p>
           <div class="actions">
             <a class="btn btn-wa" href="https://wa.me/8801842868803" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
@@ -312,19 +320,63 @@
         </div>
 
         <div class="phone-wrap">
-          <div class="phone" role="group" aria-label="Demo conversation between a customer and an AI sales agent">
+          <!-- Demo language buttons. Shown by the script; without JavaScript the English conversation stays. -->
+          <div class="lang-switch" id="chat-langs" role="group" aria-label="Choose the demo language" hidden>
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="bn" aria-pressed="false" lang="bn" class="bn">বাংলা</button>
+            <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+            <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+            <button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button>
+          </div>
+          <div class="phone" role="group" aria-label="Demo conversation between a customer and an AI sales agent, shown in several languages">
             <div class="phone-screen">
               <div class="phone-top">
                 <div class="avatar" aria-hidden="true">CC</div>
                 <div><strong>Cover Corner</strong><small>AI agent, replies instantly</small></div>
               </div>
               <div class="msgs" id="chat">
-                <div class="msg in bn" lang="bn">ভাই, iPhone 15 এর কাভারটা আছে? দাম কত?</div>
-                <div class="msg out bn" lang="bn">জি আছে! ম্যাট ব্ল্যাক আর ক্লিয়ার দুটোই স্টকে। দাম ৪৫০ টাকা, ঢাকার ভিতরে ডেলিভারি ৬০ টাকা।</div>
-                <div class="msg in bn" lang="bn">ব্ল্যাকটা একটা দেন। মিরপুর ১০।</div>
-                <div class="msg out bn" lang="bn">অর্ডার কনফার্ম করতে আপনার নাম আর ফোন নম্বর দিন।</div>
-                <div class="msg in bn" lang="bn">রাকিব, ০১৭১১-XXXXXX</div>
-                <div class="msg out bn" lang="bn">ধন্যবাদ রাকিব ভাই! অর্ডার #1042 কনফার্ম। মোট ৫১০ টাকা, ক্যাশ অন ডেলিভারি। কালকের মধ্যে পৌঁছে যাবে।</div>
+                <!-- The same order conversation in five languages. All five sit in one grid cell,
+                     so the phone keeps the height of the longest one and never jumps. -->
+                <div class="convo is-active" data-lang="en" lang="en">
+                  <div class="msg in">Hi! Do you have the iPhone 15 case? How much is it?</div>
+                  <div class="msg out">Yes, it's in stock in matte black and clear. $14, and shipping is $4.</div>
+                  <div class="msg in">A black one, please. Austin, TX.</div>
+                  <div class="msg out">To confirm the order, may I have your name and phone number?</div>
+                  <div class="msg in">Daniel, (512) 555-01XX</div>
+                  <div class="msg out">Thanks, Daniel! Order #1042 is confirmed. Total $18. It ships tomorrow with tracking.</div>
+                </div>
+                <div class="convo bn" data-lang="bn" lang="bn" aria-hidden="true">
+                  <div class="msg in">ভাই, iPhone 15 এর কাভারটা আছে? দাম কত?</div>
+                  <div class="msg out">জি আছে! ম্যাট ব্ল্যাক আর ক্লিয়ার দুটোই স্টকে। দাম ৪৫০ টাকা, ঢাকার ভিতরে ডেলিভারি ৬০ টাকা।</div>
+                  <div class="msg in">ব্ল্যাকটা একটা দেন। মিরপুর ১০।</div>
+                  <div class="msg out">অর্ডার কনফার্ম করতে আপনার নাম আর ফোন নম্বর দিন।</div>
+                  <div class="msg in">রাকিব, ০১৭১১-XXXXXX</div>
+                  <div class="msg out">ধন্যবাদ রাকিব ভাই! অর্ডার #1042 কনফার্ম। মোট ৫১০ টাকা, ক্যাশ অন ডেলিভারি। কালকের মধ্যে পৌঁছে যাবে।</div>
+                </div>
+                <div class="convo" data-lang="hi" lang="hi" aria-hidden="true">
+                  <div class="msg in">भैया, iPhone 15 का कवर है? कितने का है?</div>
+                  <div class="msg out">जी हाँ, है! मैट ब्लैक और क्लियर दोनों स्टॉक में हैं। दाम ₹450, दिल्ली में डिलीवरी ₹60।</div>
+                  <div class="msg in">एक ब्लैक वाला दे दीजिए। लाजपत नगर।</div>
+                  <div class="msg out">ऑर्डर कन्फ़र्म करने के लिए अपना नाम और फ़ोन नंबर बताइए।</div>
+                  <div class="msg in">राहुल, 98XXX-XXXXX</div>
+                  <div class="msg out">धन्यवाद राहुल जी! ऑर्डर #1042 कन्फ़र्म हो गया। कुल ₹510, कैश ऑन डिलीवरी। कल तक पहुँच जाएगा।</div>
+                </div>
+                <div class="convo" data-lang="ar" lang="ar" dir="rtl" aria-hidden="true">
+                  <div class="msg in">مرحباً، هل يتوفر غطاء iPhone 15؟ وكم سعره؟</div>
+                  <div class="msg out">نعم، متوفر بالأسود المطفي والشفاف. السعر 45 درهماً والتوصيل 10 دراهم.</div>
+                  <div class="msg in">أريد واحداً أسود. دبي مارينا.</div>
+                  <div class="msg out">لتأكيد الطلب، أرسل اسمك ورقم هاتفك من فضلك.</div>
+                  <div class="msg in">خالد، <bdi dir="ltr">050-XXX-XXXX</bdi></div>
+                  <div class="msg out">شكراً خالد! تم تأكيد الطلب رقم 1042. الإجمالي 55 درهماً، والدفع عند الاستلام. يصلك غداً.</div>
+                </div>
+                <div class="convo" data-lang="es" lang="es" aria-hidden="true">
+                  <div class="msg in">Hola, ¿tienen la funda para iPhone 15? ¿Cuánto cuesta?</div>
+                  <div class="msg out">¡Sí! En negro mate y transparente. $180, más $50 de envío.</div>
+                  <div class="msg in">Una negra. Envío a Coyoacán.</div>
+                  <div class="msg out">Para confirmar tu pedido, ¿me compartes tu nombre y teléfono?</div>
+                  <div class="msg in">Daniela, 55-XXXX-XXXX</div>
+                  <div class="msg out">¡Gracias, Daniela! Pedido #1042 confirmado. Total $230, pago contra entrega. Llega mañana.</div>
+                </div>
                 <div class="events">
                   <span class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Order saved</span>
                   <span class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Stock: 23 left</span>
@@ -334,7 +386,7 @@
               </div>
             </div>
           </div>
-          <p class="phone-caption">Demo: the agent answers in Bangla, takes the order, updates stock and books the courier.</p>
+          <p class="phone-caption">Demo: one agent, <strong>70+ languages</strong>. It takes the order, updates stock and books the courier.</p>
         </div>
       </div>
 
@@ -342,6 +394,10 @@
         <ul>
           <li>Works with</li>
           <li>Facebook</li><li>Messenger</li><li>Instagram</li><li>WhatsApp</li><li>Google</li><li>YouTube</li><li>TikTok</li><li>Shopify</li><li>WordPress</li>
+        </ul>
+        <ul class="speaks">
+          <li>Speaks</li>
+          <li lang="en">English</li><li lang="bn" class="bn">বাংলা</li><li lang="hi">हिन्दी</li><li lang="ur">اردو</li><li lang="ar">العربية</li><li lang="es">Español</li><li lang="fr">Français</li><li lang="pt">Português</li><li lang="id">Bahasa Indonesia</li><li lang="tr">Türkçe</li><li lang="zh">中文</li><li class="more">70+ languages in all</li>
         </ul>
       </div>
     </section>
@@ -363,7 +419,7 @@
             <a class="more-link more-link-light" href="/ai-chatbot/">How the AI chatbot works</a>
           </div>
           <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Answers price, size, stock and delivery questions in Bangla, English or Hindi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Answers price, size, stock and delivery questions in the customer's own language</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Sends product photos and collects name, phone and address</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Saves every order to your sheet or our system and updates stock</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Works on Messenger, WhatsApp and Instagram</li>
@@ -371,10 +427,41 @@
           </ul>
         </div>
 
+        <!-- Voice agent: the second flagship, in the light variant of the feature block -->
+        <div class="ai-feature ai-voice" id="voice">
+          <div>
+            <span class="flag">New</span>
+            <h3>AI voice agent that answers, sells and takes orders by phone</h3>
+            <p>Not only chat. The same system picks up your shop's phone, calls the customers who asked to hear from you, and creates the order while they are still on the line.</p>
+            <a class="btn btn-wa" href="https://wa.me/8801842868803" target="_blank" rel="noopener">Ask for a demo call</a>
+            <div class="call" role="img" aria-label="Sample phone call: a customer orders two phone covers by voice, and the agent creates the order, updates stock and books the courier">
+              <div class="call-head"><span class="call-dot"></span><strong>Incoming call</strong><span>Cover Corner</span><span class="call-time">00:48</span></div>
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="call-line"><span>Customer</span>I'd like two of the black iPhone 15 covers.</p>
+              <p class="call-line agent"><span>Agent</span>Sure. Two matte black covers come to 960 taka with delivery. Which address should we deliver to?</p>
+              <p class="call-line"><span>Customer</span>House 12, Road 3, Mirpur 10.</p>
+              <div class="events">
+                <span class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Order #1043 created</span>
+                <span class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Stock updated</span>
+                <span class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Courier booked</span>
+              </div>
+            </div>
+            <p class="call-note">A sample call, for illustration.</p>
+          </div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Answers incoming calls day and night, including outside office hours</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Makes sales calls to your leads and to customers who asked to hear from you</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Creates the order on the call: product, quantity, name, phone and address</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Confirms cash-on-delivery orders before dispatch and answers "where is my parcel?" calls</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Speaks 70+ languages, including Bangla, English, Hindi, Urdu and Arabic</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>One system for chats and calls: every order lands in the same list</li>
+          </ul>
+        </div>
+
         <ul class="ai-list">
           <li>
-            <span class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-            <div><h3>AI voice agent <em>New</em></h3><p>Calls customers to confirm cash-on-delivery orders before dispatch, and answers "where is my parcel?" calls, in Bangla.</p></div>
+            <span class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <div><h3>Multilingual by default</h3><p>One agent serves customers in 70+ languages, by chat and by phone, so the same shop can sell in Bangladesh, India, the Gulf and beyond.</p></div>
           </li>
           <li>
             <span class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
@@ -651,8 +738,12 @@
             <p>It handles the routine questions and orders that take most of a seller's day, and passes anything unusual to a person on your team or ours. You can read every conversation.</p>
           </details>
           <details>
-            <summary>Do the agents speak Bangla?</summary>
-            <p>Yes. The chat agent replies in Bangla, English or Hindi, matching the customer. The voice agent makes and answers calls in Bangla.</p>
+            <summary>Do the agents speak Bangla and other languages?</summary>
+            <p>Yes. The chat agent replies in the language the customer writes in, and the voice agent makes and answers calls in 70+ languages, including Bangla, English, Hindi, Urdu, Arabic and Spanish. We test each language with you before it goes live.</p>
+          </details>
+          <details>
+            <summary>Can the AI agent take orders on a phone call?</summary>
+            <p>Yes. The voice agent answers incoming calls, calls the customers who asked to be contacted, and creates the order during the call in the same system the chat agent uses. It also confirms cash-on-delivery orders before dispatch.</p>
           </details>
           <details>
             <summary>I have a full-time job. Can you run my whole shop?</summary>
@@ -796,27 +887,86 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Hero chat demo: messages arrive one by one, the agent "types" before each reply
-    var chat = document.getElementById('chat');
-    if (chat && !reduce) {
+    // Hero chat demo: the same order conversation in several languages.
+    // Messages arrive one by one and the agent "types" before each reply. When a conversation
+    // ends, the next language plays. Picking a language yourself stops the rotation.
+    (function () {
+      var chat = document.getElementById('chat');
+      var langBar = document.getElementById('chat-langs');
+      if (!chat || !langBar) return;
+      var convos = Array.prototype.slice.call(chat.querySelectorAll('.convo'));
+      var chips = Array.prototype.slice.call(langBar.querySelectorAll('button'));
       var typing = chat.querySelector('.typing');
-      var items = Array.prototype.filter.call(chat.children, function (el) { return el !== typing; });
-      chat.classList.add('chat-live');
-      var i = 0;
-      var next = function () {
-        if (i >= items.length) return;
-        var el = items[i++];
-        if (el.classList.contains('out')) {
-          chat.insertBefore(typing, el);
-          typing.classList.add('is-shown');
-          setTimeout(function () { typing.classList.remove('is-shown'); el.classList.add('is-shown'); setTimeout(next, 650); }, 1000);
-        } else {
-          el.classList.add('is-shown');
-          setTimeout(next, el.classList.contains('events') ? 0 : 750);
+      var events = chat.querySelector('.events');
+      var order = convos.map(function (c) { return c.getAttribute('data-lang'); });
+      var activeLang = order[0], run = 0, timer = null, rotating = !reduce, inView = true;
+
+      // English first, unless the visitor's browser is set to one of the other demo languages
+      var pick = function () {
+        var prefs = navigator.languages || [navigator.language || 'en'];
+        for (var k = 0; k < prefs.length; k++) {
+          var code = String(prefs[k]).slice(0, 2).toLowerCase();
+          if (order.indexOf(code) > -1) return code;
         }
+        return order[0];
       };
-      setTimeout(next, 500);
-    }
+
+      var show = function (lang) {
+        activeLang = lang;
+        convos.forEach(function (c) {
+          var on = c.getAttribute('data-lang') === lang;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+        chips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+      };
+
+      var play = function (lang) {
+        var id = ++run;                              // a newer play() cancels this one
+        clearTimeout(timer);
+        var wait = function (fn, ms) { timer = setTimeout(function () { if (id === run) fn(); }, ms); };
+        show(lang);
+        if (reduce) return;                          // no animation: the whole conversation is shown
+        var convo = convos[order.indexOf(lang)];
+        var msgs = Array.prototype.slice.call(convo.querySelectorAll('.msg'));
+        Array.prototype.forEach.call(chat.querySelectorAll('.is-shown'), function (el) { el.classList.remove('is-shown'); });
+        convo.appendChild(typing);                   // the typing dots sit where the next reply will appear
+        var i = 0;
+        var next = function () {
+          if (i >= msgs.length) {
+            events.classList.add('is-shown');
+            if (rotating) wait(rotate, 4200);
+            return;
+          }
+          var el = msgs[i++];
+          if (el.classList.contains('out')) {
+            typing.style.top = el.offsetTop + 'px';
+            typing.classList.add('is-shown');
+            wait(function () { typing.classList.remove('is-shown'); el.classList.add('is-shown'); wait(next, 650); }, 1000);
+          } else {
+            el.classList.add('is-shown');
+            wait(next, 750);
+          }
+        };
+        wait(next, 500);
+      };
+
+      // Next language, but only while the phone is on screen and the tab is open
+      var rotate = function () {
+        if (document.hidden || !inView) { var id = run; timer = setTimeout(function () { if (id === run) rotate(); }, 1500); return; }
+        play(order[(order.indexOf(activeLang) + 1) % order.length]);
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }).observe(chat);
+      }
+
+      chips.forEach(function (b) {
+        b.addEventListener('click', function () { rotating = false; play(b.getAttribute('data-lang')); });
+      });
+      langBar.hidden = false;
+      if (!reduce) chat.classList.add('chat-live');
+      play(pick());
+    })();
 
     // Done-for-you workflow: tabs with previous / next
     var flow = document.getElementById('flow');
