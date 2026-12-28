@@ -196,7 +196,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .ai-feature { grid-template-columns: 1fr; } }
 
 /* Voice agent: light variant of the feature block, with a sample call card */
-.ai-voice { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.ai-voice { background: var(--paper); color: var(--ink); border: 1px solid var(--line); scroll-margin-top: 88px; }
 .ai-voice::after { left: auto; right: -70px; bottom: auto; top: -70px; background-image: radial-gradient(circle, var(--blue) 0 2px, transparent 2.4px); opacity: .16; }
 .ai-voice h3 { color: var(--ink); }
 .ai-voice p { color: var(--muted); }
