@@ -15,7 +15,7 @@
   var TEXT = {
     en: {
       name: 'English', title: 'S4S IT assistant', sub: 'AI assistant. Chat or talk.',
-      greeting: "Hi! I'm the S4S IT AI assistant. What does your business sell, and what would you like help with?",
+      greeting: "Hi! I'm the S4S IT AI assistant. What would you like help with?",
       notice: "You are talking to an AI, not a person. Messages are saved so our team can follow up. Please don't share passwords, card details or codes.",
       privacy: 'Privacy policy', placeholder: 'Type your message', send: 'Send', talk: 'Talk', end: 'End call',
       mute: 'Mute', unmute: 'Unmute', close: 'Close', language: 'Language', whatsapp: 'WhatsApp us',
@@ -24,13 +24,14 @@
       ended: 'This conversation has ended. Send a message to start a new one.',
       failed: "The assistant couldn't connect. Please try again, or message us on WhatsApp.",
       mic: 'The microphone is blocked or missing. You can type instead.',
+      blocked: "I can't help with that message. You can ask about our services, or message the team on WhatsApp.",
       resume: 'Okay, we can talk now. Please go ahead.',
       chips: [['AI chat agent', 'I want an AI chat agent for my shop.'], ['AI voice agent', 'I want an AI voice agent to handle calls.'],
         ['Ads', 'I need help running ads.'], ['Website or store', 'I need a website or online store.'], ['Automation', 'I want to automate work in my business.']]
     },
     bn: {
       name: 'বাংলা', title: 'S4S IT অ্যাসিস্ট্যান্ট', sub: 'এআই। লিখুন বা কথা বলুন।',
-      greeting: 'হ্যালো! আমি S4S IT-এর এআই অ্যাসিস্ট্যান্ট। আপনার ব্যবসায় কী বিক্রি করেন, আর কোন কাজে সাহায্য দরকার?',
+      greeting: 'হ্যালো! আমি S4S IT-এর এআই অ্যাসিস্ট্যান্ট। আপনার কোন কাজে সাহায্য দরকার?',
       notice: 'আপনি একটি এআই-এর সাথে কথা বলছেন, কোনো মানুষের সাথে নয়। আমাদের টিম যেন যোগাযোগ করতে পারে, সে জন্য মেসেজ সংরক্ষণ করা হয়। পাসওয়ার্ড, কার্ডের তথ্য বা কোড শেয়ার করবেন না।',
       privacy: 'প্রাইভেসি পলিসি', placeholder: 'আপনার মেসেজ লিখুন', send: 'পাঠান', talk: 'কথা বলুন', end: 'কল শেষ করুন',
       mute: 'মিউট', unmute: 'আনমিউট', close: 'বন্ধ করুন', language: 'ভাষা', whatsapp: 'হোয়াটসঅ্যাপ করুন',
@@ -39,13 +40,14 @@
       ended: 'এই কথোপকথন শেষ হয়েছে। নতুন করে শুরু করতে মেসেজ পাঠান।',
       failed: 'অ্যাসিস্ট্যান্ট সংযুক্ত হতে পারেনি। আবার চেষ্টা করুন, অথবা হোয়াটসঅ্যাপে মেসেজ দিন।',
       mic: 'মাইক্রোফোন বন্ধ আছে বা পাওয়া যায়নি। আপনি লিখে জানাতে পারেন।',
+      blocked: 'এই মেসেজে আমি সাহায্য করতে পারছি না। আমাদের সেবা নিয়ে জিজ্ঞেস করতে পারেন, অথবা টিমকে হোয়াটসঅ্যাপে মেসেজ দিন।',
       resume: 'ঠিক আছে, এখন কথা বলা যাবে। বলুন।',
       chips: [['এআই চ্যাট এজেন্ট', 'আমার শপের জন্য একটি এআই চ্যাট এজেন্ট চাই।'], ['এআই ভয়েস এজেন্ট', 'কল সামলানোর জন্য একটি এআই ভয়েস এজেন্ট চাই।'],
         ['অ্যাডস', 'অ্যাড চালাতে সাহায্য দরকার।'], ['ওয়েবসাইট বা স্টোর', 'একটি ওয়েবসাইট বা অনলাইন স্টোর দরকার।'], ['অটোমেশন', 'আমার ব্যবসার কাজ অটোমেট করতে চাই।']]
     },
     hi: {
       name: 'हिन्दी', title: 'S4S IT असिस्टेंट', sub: 'एआई। लिखें या बात करें।',
-      greeting: 'नमस्ते! मैं S4S IT का एआई असिस्टेंट हूँ। आपका बिज़नेस क्या बेचता है, और आपको किस काम में मदद चाहिए?',
+      greeting: 'नमस्ते! मैं S4S IT का एआई असिस्टेंट हूँ। आपको किस काम में मदद चाहिए?',
       notice: 'आप एक एआई से बात कर रहे हैं, किसी इंसान से नहीं। संदेश सेव किए जाते हैं ताकि हमारी टीम आपसे संपर्क कर सके। पासवर्ड, कार्ड की जानकारी या कोड साझा न करें।',
       privacy: 'प्राइवेसी पॉलिसी', placeholder: 'अपना संदेश लिखें', send: 'भेजें', talk: 'बात करें', end: 'कॉल समाप्त करें',
       mute: 'म्यूट', unmute: 'अनम्यूट', close: 'बंद करें', language: 'भाषा', whatsapp: 'व्हाट्सऐप करें',
@@ -54,6 +56,7 @@
       ended: 'यह बातचीत समाप्त हो गई है। नई बातचीत के लिए संदेश भेजें।',
       failed: 'असिस्टेंट कनेक्ट नहीं हो सका। दोबारा कोशिश करें, या हमें व्हाट्सऐप पर संदेश भेजें।',
       mic: 'माइक्रोफ़ोन बंद है या नहीं मिला। आप लिखकर बता सकते हैं।',
+      blocked: 'इस संदेश में मैं मदद नहीं कर सकता। आप हमारी सेवाओं के बारे में पूछ सकते हैं, या टीम को व्हाट्सऐप पर संदेश भेजें।',
       resume: 'ठीक है, अब हम बात कर सकते हैं। बताइए।',
       chips: [['एआई चैट एजेंट', 'मुझे अपनी दुकान के लिए एआई चैट एजेंट चाहिए।'], ['एआई वॉइस एजेंट', 'मुझे कॉल संभालने के लिए एआई वॉइस एजेंट चाहिए।'],
         ['विज्ञापन', 'मुझे विज्ञापन चलाने में मदद चाहिए।'], ['वेबसाइट या स्टोर', 'मुझे वेबसाइट या ऑनलाइन स्टोर चाहिए।'], ['ऑटोमेशन', 'मैं अपने बिज़नेस का काम ऑटोमेट करना चाहता हूँ।']]
@@ -100,6 +103,7 @@
   var lastFocus = null;
   var userEnded = false;
   var seq = 0;           // identifies the current session, so callbacks from a replaced one are ignored
+  var guarded = false;   // the service refused the last message
 
   function h(tag, attrs, children) {
     var el = document.createElement(tag);
@@ -251,13 +255,22 @@
       },
       onModeChange: function (m) { if (my === seq && mode === 'voice') setStatus(m && m.mode === 'speaking' ? 'speaking' : 'listening'); },
       onError: function () { /* onDisconnect reports the failure to the visitor */ },
+      onGuardrailTriggered: function () { if (my === seq) guarded = true; },
       onDisconnect: function (d) {
         if (my !== seq || starting) return;
+        if (d && /guardrail/i.test(String(d.message || '') + String(d.closeReason || ''))) guarded = true;
         var wasVoice = mode === 'voice';
         var waiting = !ui.typing.hidden;
         conv = null; mode = 'idle'; muted = false;
         setTyping(false); setStatus(null); reflect();
-        if (userEnded) { userEnded = false; if (wasVoice) addNote(t.callEnded); return; }
+        if (userEnded) { userEnded = false; guarded = false; if (wasVoice) addNote(t.callEnded); return; }
+        if (guarded) {
+          // Keep the refused message out of what is passed to the next session.
+          guarded = false;
+          for (var i = log.length - 1; i >= 0; i--) { if (log[i].role === 'user') { log[i].skip = true; break; } }
+          addNote(t.blocked, true);
+          return;
+        }
         if (wasVoice) addNote(d && d.reason === 'error' ? t.failed : t.callEnded, !!(d && d.reason === 'error'));
         else if (waiting || (d && d.reason === 'error')) addNote(t.failed, true);
         // A text chat that closed while idle reconnects quietly on the next message.
@@ -266,7 +279,7 @@
   }
 
   function recap(history) {
-    return history.slice(-14).map(function (m) { return (m.role === 'user' ? 'Customer: ' : 'Assistant: ') + m.text; }).join('\n');
+    return history.filter(function (m) { return !m.skip; }).slice(-14).map(function (m) { return (m.role === 'user' ? 'Customer: ' : 'Assistant: ') + m.text; }).join('\n');
   }
 
   // pending: true when the visitor's newest message is already in the log and will be sent after connecting.
@@ -280,7 +293,7 @@
     else if (hadChat) overrides.agent.firstMessage = t.resume;
 
     var my = ++seq;
-    userEnded = false;
+    userEnded = false; guarded = false;
     var options = callbacks(kind, my);
     options.agentId = AGENT_ID;
     options.userId = tabId();
