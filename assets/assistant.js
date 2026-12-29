@@ -7,7 +7,7 @@
 
   var AGENT_ID = 'agent_5401mb0815f1ff4rvr89030xjm45';
   var SDK_SRC = '/assets/assistant-sdk.js?v=1.45.0';
-  var WHATSAPP = 'https://wa.me/8801842868803';
+  var WHATSAPP = 'https://wa.me/14422620343';
   var LINK_HOSTS = ['s4sit.com', 'www.s4sit.com', 'wa.me'];
   var SERVICES = ['AI chat or voice agent', 'Done-for-you online shop', 'Photos and video', 'Ads and marketing',
     'Website or online store', 'Automation or software', 'Selling into India', 'Not sure yet'];
