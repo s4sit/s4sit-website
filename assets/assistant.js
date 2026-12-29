@@ -14,8 +14,9 @@
 
   var TEXT = {
     en: {
-      name: 'English', title: 'S4S IT assistant', sub: 'AI assistant. Chat or talk.',
-      greeting: "Hi! I'm the S4S IT AI assistant. What would you like help with?",
+      name: 'English', title: 'Tara, S4S IT assistant', sub: 'AI assistant. Chat or talk.',
+      hello: ['Good morning', 'Good afternoon', 'Good afternoon', 'Good evening'],
+      greeting: "I'm Tara, the S4S IT AI assistant. What would you like help with?",
       notice: "You are talking to an AI, not a person. Messages are saved so our team can follow up. Please don't share passwords, card details or codes.",
       privacy: 'Privacy policy', placeholder: 'Type your message', send: 'Send', talk: 'Talk', end: 'End call',
       mute: 'Mute', unmute: 'Unmute', close: 'Close', language: 'Language', whatsapp: 'WhatsApp us',
@@ -30,8 +31,9 @@
         ['Ads', 'I need help running ads.'], ['Website or store', 'I need a website or online store.'], ['Automation', 'I want to automate work in my business.']]
     },
     bn: {
-      name: 'বাংলা', title: 'S4S IT অ্যাসিস্ট্যান্ট', sub: 'এআই। লিখুন বা কথা বলুন।',
-      greeting: 'হ্যালো! আমি S4S IT-এর এআই অ্যাসিস্ট্যান্ট। আপনার কোন কাজে সাহায্য দরকার?',
+      name: 'বাংলা', title: 'তারা, S4S IT অ্যাসিস্ট্যান্ট', sub: 'এআই। লিখুন বা কথা বলুন।',
+      hello: ['শুভ সকাল', 'শুভ দুপুর', 'শুভ বিকেল', 'শুভ সন্ধ্যা'],
+      greeting: 'আমি তারা, S4S IT-এর এআই অ্যাসিস্ট্যান্ট। আপনার কোন কাজে সাহায্য দরকার?',
       notice: 'আপনি একটি এআই-এর সাথে কথা বলছেন, কোনো মানুষের সাথে নয়। আমাদের টিম যেন যোগাযোগ করতে পারে, সে জন্য মেসেজ সংরক্ষণ করা হয়। পাসওয়ার্ড, কার্ডের তথ্য বা কোড শেয়ার করবেন না।',
       privacy: 'প্রাইভেসি পলিসি', placeholder: 'আপনার মেসেজ লিখুন', send: 'পাঠান', talk: 'কথা বলুন', end: 'কল শেষ করুন',
       mute: 'মিউট', unmute: 'আনমিউট', close: 'বন্ধ করুন', language: 'ভাষা', whatsapp: 'হোয়াটসঅ্যাপ করুন',
@@ -46,8 +48,9 @@
         ['অ্যাডস', 'অ্যাড চালাতে সাহায্য দরকার।'], ['ওয়েবসাইট বা স্টোর', 'একটি ওয়েবসাইট বা অনলাইন স্টোর দরকার।'], ['অটোমেশন', 'আমার ব্যবসার কাজ অটোমেট করতে চাই।']]
     },
     hi: {
-      name: 'हिन्दी', title: 'S4S IT असिस्टेंट', sub: 'एआई। लिखें या बात करें।',
-      greeting: 'नमस्ते! मैं S4S IT का एआई असिस्टेंट हूँ। आपको किस काम में मदद चाहिए?',
+      name: 'हिन्दी', title: 'तारा, S4S IT असिस्टेंट', sub: 'एआई। लिखें या बात करें।',
+      hello: ['सुप्रभात', 'नमस्ते', 'नमस्ते', 'शुभ संध्या'],
+      greeting: 'मैं तारा हूँ, S4S IT की एआई असिस्टेंट। आपको किस काम में मदद चाहिए?',
       notice: 'आप एक एआई से बात कर रहे हैं, किसी इंसान से नहीं। संदेश सेव किए जाते हैं ताकि हमारी टीम आपसे संपर्क कर सके। पासवर्ड, कार्ड की जानकारी या कोड साझा न करें।',
       privacy: 'प्राइवेसी पॉलिसी', placeholder: 'अपना संदेश लिखें', send: 'भेजें', talk: 'बात करें', end: 'कॉल समाप्त करें',
       mute: 'म्यूट', unmute: 'अनम्यूट', close: 'बंद करें', language: 'भाषा', whatsapp: 'व्हाट्सऐप करें',
@@ -91,6 +94,13 @@
 
   var lang = pickLang();
   var t = TEXT[lang];
+
+  // The greeting follows the visitor's own clock: morning, midday, afternoon, evening.
+  function greetingNow() {
+    var hr = new Date().getHours();
+    var part = hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 15 ? 1 : hr >= 15 && hr < 18 ? 2 : 3;
+    return t.hello[part] + '! ' + t.greeting;
+  }
   var ui = null;        // DOM references, built on first open
   var conv = null;      // live conversation
   var mode = 'idle';    // idle | text | voice
@@ -291,6 +301,8 @@
     if (lang !== 'en') overrides.agent.language = lang;
     if (kind === 'text') { overrides.agent.firstMessage = ''; overrides.conversation = { textOnly: true }; }
     else if (hadChat) overrides.agent.firstMessage = t.resume;
+    // A call that opens the conversation speaks the greeting the window already shows.
+    else overrides.agent.firstMessage = log.length && log[0].role === 'agent' ? log[0].text : greetingNow();
 
     var my = ++seq;
     userEnded = false; guarded = false;
@@ -428,7 +440,7 @@
     ui.panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
     document.body.appendChild(ui.panel);
     relabel();
-    addMessage('agent', t.greeting);
+    addMessage('agent', greetingNow());
     ui.chips.hidden = false;
     if (rebuild) { ui.panel.hidden = false; ui.input.focus(); }
   }
