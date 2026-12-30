@@ -1,6 +1,21 @@
 [build]
   publish = "."
 
+# The Netlify address forwards to the real domain, so visitors and search
+# engines see one address. The website assistant only answers on s4sit.com.
+# Deploy previews have their own addresses and are not affected.
+[[redirects]]
+  from = "https://s4sit.netlify.app/*"
+  to = "https://s4sit.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://s4sit.netlify.app/*"
+  to = "https://s4sit.com/:splat"
+  status = 301
+  force = true
+
 # Old page URLs from the previous site
 [[redirects]]
   from = "/about.html"
