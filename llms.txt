@@ -9,6 +9,7 @@
 - [Facebook ads agency in Dhaka](https://s4sit.com/facebook-ads/): Strategy, creatives, daily optimisation and plain-language reports for Facebook, Instagram, Messenger, WhatsApp, Google, YouTube, TikTok, LinkedIn and X. Campaigns can run from S4S agency ad accounts with the ad budget billed in BDT, or S4S helps clients set up their own payment card.
 - [Website and e-commerce development](https://s4sit.com/website-development/): WordPress business websites, Shopify and WooCommerce stores, landing pages, domains, hosting, business email and website care. Clients own the site once paid in full.
 - [ERP, inventory software and automation](https://s4sit.com/erp-software/): Custom ERP, inventory, order and seller-operations software, workflow automation and daily WhatsApp reports.
+- [One system for multi-channel shops](https://s4sit.com/#system): For shops that already sell on several channels. S4S connects the channels so orders land in one list, with a Google Sheet for packing, tracking numbers, delivered and returned parcels and stock, an ad plan and budget per product, and AI agents that answer customers by text and voice. Marketplaces are connected to fit each business.
 - [Done-for-you online shop](https://s4sit.com/#shop): S4S runs the whole shop for a seller after sourcing: content, page and store, ads, orders, delivery and reports.
 
 ## Company facts
